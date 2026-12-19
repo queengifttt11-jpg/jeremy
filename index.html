@@ -1,0 +1,1435 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>one click to forgive me</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#cfe8ff;
+    color:#263b50;
+    overflow:hidden;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:400px;
+    height:400px;
+    background:#ffffff55;
+    border-radius:50%;
+    top:-180px;
+    left:-120px;
+    z-index:0;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:350px;
+    height:350px;
+    background:#8fc8f055;
+    border-radius:50%;
+    bottom:-180px;
+    right:-100px;
+    z-index:0;
+}
+
+.bg-heart{
+    position:fixed;
+    font-size:20px;
+    opacity:.5;
+    animation:floatUp 7s linear infinite;
+    pointer-events:none;
+    z-index:1;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(100vh) rotate(0deg);
+        opacity:0;
+    }
+
+    20%{
+        opacity:.6;
+    }
+
+    to{
+        transform:translateY(-120vh) rotate(180deg);
+        opacity:0;
+    }
+}
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+.music-btn{
+    position:fixed;
+    top:18px;
+    right:18px;
+    width:46px;
+    height:46px;
+    border:none;
+    border-radius:50%;
+    background:#397fb4;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    z-index:50;
+    box-shadow:0 6px 18px #397fb455;
+    transition:.3s;
+}
+
+.music-btn:hover{
+    transform:scale(1.08);
+}
+
+.music-btn.playing{
+    animation:musicPulse 1.2s infinite;
+}
+
+@keyframes musicPulse{
+    0%,100%{
+        box-shadow:0 6px 18px #397fb455;
+    }
+
+    50%{
+        box-shadow:0 0 0 9px #397fb422,
+                   0 6px 25px #397fb477;
+    }
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.page{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    opacity:0;
+    visibility:hidden;
+    transform:scale(.95);
+    transition:.5s ease;
+    z-index:5;
+}
+
+.page.active{
+    opacity:1;
+    visibility:visible;
+    transform:scale(1);
+}
+
+.container{
+    width:100%;
+    max-width:440px;
+    max-height:90vh;
+    overflow-y:auto;
+    scrollbar-width:none;
+}
+
+.container::-webkit-scrollbar{
+    display:none;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+    background:#ffffffee;
+    border:3px solid white;
+    border-radius:30px;
+    padding:28px 22px;
+    text-align:center;
+    box-shadow:
+        0 20px 50px #4d82a533,
+        inset 0 0 0 1px #d5edff;
+}
+
+.title{
+    font-family:'Fredoka',sans-serif;
+    font-size:2rem;
+    line-height:1.15;
+    color:#24577e;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    font-size:.85rem;
+    line-height:1.7;
+    color:#60778a;
+}
+
+.badge{
+    display:inline-block;
+    padding:7px 13px;
+    border-radius:30px;
+    background:#e4f3ff;
+    color:#3976a2;
+    font-size:.68rem;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.big-emoji{
+    font-size:4.7rem;
+    display:block;
+    margin-bottom:10px;
+    animation:wiggle 2s infinite;
+}
+
+@keyframes wiggle{
+    0%,100%{
+        transform:rotate(0deg);
+    }
+
+    25%{
+        transform:rotate(-8deg);
+    }
+
+    75%{
+        transform:rotate(8deg);
+    }
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.btn{
+    border:none;
+    padding:13px 20px;
+    border-radius:50px;
+    font-size:.82rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.primary{
+    background:#397fb4;
+    color:white;
+    box-shadow:0 8px 18px #397fb433;
+}
+
+.secondary{
+    background:#eaf5fc;
+    color:#42677f;
+}
+
+.danger{
+    background:#ffdede;
+    color:#b85656;
+}
+
+.btn-group{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:22px;
+}
+
+/* =========================
+   PAGE 1
+========================= */
+
+.warning{
+    margin-top:20px;
+    padding:15px;
+    background:#fff8df;
+    border:2px dashed #f1cf68;
+    border-radius:18px;
+    color:#856d2d;
+    font-size:.75rem;
+    line-height:1.6;
+}
+
+.warning b{
+    display:block;
+    margin-bottom:5px;
+}
+
+/* =========================
+   PAGE 2
+========================= */
+
+.status-card{
+    margin-top:20px;
+    background:#f4faff;
+    border-radius:20px;
+    padding:16px;
+    text-align:left;
+}
+
+.status-line{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:9px 0;
+    border-bottom:1px dashed #c9deed;
+    font-size:.78rem;
+}
+
+.status-line:last-child{
+    border-bottom:none;
+}
+
+.tag{
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:.62rem;
+    font-weight:700;
+}
+
+.red{
+    background:#ffe0e0;
+    color:#c05252;
+}
+
+.green{
+    background:#ddf7e7;
+    color:#38825b;
+}
+
+.yellow{
+    background:#fff0bd;
+    color:#92752b;
+}
+
+/* =========================
+   PAGE 3
+========================= */
+
+.ticket{
+    margin-top:18px;
+    background:#fffdf3;
+    border:2px dashed #c7b77c;
+    border-radius:12px;
+    padding:20px;
+    text-align:left;
+    transform:rotate(-1deg);
+}
+
+.ticket-header{
+    text-align:center;
+    font-family:'Fredoka',sans-serif;
+    font-size:1.2rem;
+    color:#735f27;
+    padding-bottom:12px;
+    border-bottom:2px solid #d8ca95;
+    margin-bottom:12px;
+}
+
+.ticket-row{
+    display:flex;
+    gap:8px;
+    font-size:.75rem;
+    margin:10px 0;
+    line-height:1.5;
+}
+
+.ticket-number{
+    font-weight:800;
+    color:#886f27;
+}
+
+.fine{
+    margin-top:15px;
+    padding:12px;
+    background:#fff1a9;
+    border-radius:10px;
+    text-align:center;
+    color:#755d17;
+    font-size:.75rem;
+    font-weight:700;
+}
+
+/* =========================
+   PAGE 4
+========================= */
+
+.final-box{
+    background:#eef8ff;
+    padding:20px;
+    border-radius:22px;
+    margin-top:18px;
+    font-size:.82rem;
+    line-height:1.8;
+    color:#597083;
+}
+
+.final-big{
+    font-family:'Fredoka',sans-serif;
+    font-size:1.8rem;
+    color:#28638c;
+    margin-bottom:10px;
+}
+
+.question{
+    font-family:'Fredoka',sans-serif;
+    font-size:1.45rem;
+    color:#285b80;
+    margin:18px 0 8px;
+}
+
+.small{
+    font-size:.72rem;
+    color:#8395a3;
+}
+
+#noBtn{
+    position:relative;
+}
+
+/* =========================
+   HEART METER
+========================= */
+
+.heart{
+    font-size:5rem;
+    animation:heartBeat 1.2s infinite;
+    margin:10px 0;
+}
+
+@keyframes heartBeat{
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.15);
+    }
+}
+
+.meter{
+    height:22px;
+    width:100%;
+    background:#dceaf4;
+    border-radius:30px;
+    overflow:hidden;
+    margin:18px 0 8px;
+}
+
+.fill{
+    width:0%;
+    height:100%;
+    border-radius:30px;
+    background:linear-gradient(
+        90deg,
+        #478cc0,
+        #7bc5ee
+    );
+    transition:width .2s;
+}
+
+.percent{
+    font-weight:800;
+    color:#3975a0;
+}
+
+/* =========================
+   POPUP
+========================= */
+
+.popup{
+    position:fixed;
+    inset:0;
+    background:#1d405e88;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:100;
+    padding:20px;
+}
+
+.popup.show{
+    display:flex;
+}
+
+.popup-box{
+    width:100%;
+    max-width:350px;
+    background:white;
+    border-radius:28px;
+    padding:28px 22px;
+    text-align:center;
+    animation:popup .35s ease;
+}
+
+@keyframes popup{
+    from{
+        transform:scale(.7) rotate(-5deg);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1) rotate(0);
+        opacity:1;
+    }
+}
+
+.popup-emoji{
+    font-size:3.5rem;
+    margin-bottom:10px;
+}
+
+.popup-title{
+    font-family:'Fredoka',sans-serif;
+    font-size:1.5rem;
+    color:#285e84;
+}
+
+.popup-text{
+    margin-top:8px;
+    font-size:.8rem;
+    line-height:1.7;
+    color:#657b8d;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:480px){
+    .card{
+        padding:24px 18px;
+    }
+
+    .title{
+        font-size:1.75rem;
+    }
+
+    .big-emoji{
+        font-size:4rem;
+    }
+
+    .music-btn{
+        width:42px;
+        height:42px;
+        top:14px;
+        right:14px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     MUSIC
+========================= -->
+
+<audio id="bgMusic" loop autoplay>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button
+    class="music-btn"
+    id="musicBtn"
+    onclick="toggleMusic()"
+    aria-label="Musik">
+    🔊
+</button>
+
+<!-- =========================
+     FLOATING BACKGROUND
+========================= -->
+
+<div class="bg-heart" style="left:8%;animation-delay:0s;">💙</div>
+<div class="bg-heart" style="left:25%;animation-delay:2s;">✨</div>
+<div class="bg-heart" style="left:48%;animation-delay:4s;">🤍</div>
+<div class="bg-heart" style="left:70%;animation-delay:1s;">💙</div>
+<div class="bg-heart" style="left:90%;animation-delay:3s;">✨</div>
+
+<!-- ==================================================
+     PAGE 1
+================================================== -->
+
+<section class="page active" id="page1">
+
+<div class="container">
+
+<div class="card">
+
+<span class="big-emoji">🚨</span>
+
+<span class="badge">
+EMERGENCY RELATIONSHIP SYSTEM
+</span>
+
+<h1 class="title">
+WARNING!<br>
+PACAR SEDANG NGAMBEK 😭
+</h1>
+
+<p class="subtitle">
+
+Sistem mendeteksi adanya seseorang
+yang melakukan kesalahan dan sekarang
+sedang panik mencari cara untuk minta maaf.
+
+</p>
+
+<div class="warning">
+
+<b>⚠️ PERINGATAN</b>
+
+Jangan tutup website ini sebelum
+permintaan maaf selesai diproses.
+
+<br>
+
+Status pelaku:
+<b style="margin-top:5px;">
+PANIK + TAKUT DITINGGAL 😭
+</b>
+
+</div>
+
+<div class="btn-group">
+
+<button
+class="btn primary"
+onclick="startMusic();nextPage()">
+
+Periksa Kondisi 😭
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==================================================
+     PAGE 2
+================================================== -->
+
+<section class="page" id="page2">
+
+<div class="container">
+
+<div class="card">
+
+<span class="big-emoji">🩺</span>
+
+<span class="badge">
+HASIL PEMERIKSAAN
+</span>
+
+<h1 class="title">
+Diagnosis Pacar
+</h1>
+
+<div class="status-card">
+
+<div class="status-line">
+
+<span>❤️ Rasa sayang</span>
+
+<span class="tag green">
+MASIH ADA
+</span>
+
+</div>
+
+<div class="status-line">
+
+<span>😤 Tingkat kesel</span>
+
+<span class="tag red">
+87%
+</span>
+
+</div>
+
+<div class="status-line">
+
+<span>🥺 Kemungkinan luluh</span>
+
+<span class="tag yellow">
+TERGANTUNG
+</span>
+
+</div>
+
+<div class="status-line">
+
+<span>🧠 Kesabaran</span>
+
+<span class="tag red">
+HAMPIR HABIS
+</span>
+
+</div>
+
+</div>
+
+<p
+class="subtitle"
+style="margin-top:18px;">
+
+Kesimpulan dokter:
+
+<br>
+
+<b>
+Pasien sebenarnya masih sayang,
+tapi gengsinya sedang tinggi.
+</b>
+
+😂
+
+</p>
+
+<div class="btn-group">
+
+<button
+class="btn primary"
+onclick="nextPage()">
+
+Lihat Bukti Kejahatan 👉
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==================================================
+     PAGE 3
+================================================== -->
+
+<section class="page" id="page3">
+
+<div class="container">
+
+<div class="card">
+
+<span class="big-emoji">
+🧾
+</span>
+
+<span class="badge">
+DOKUMEN NEGARA
+</span>
+
+<h1 class="title">
+SURAT TILANG PACAR
+</h1>
+
+<p class="subtitle">
+
+Nomor perkara:
+<b>MAAF-001</b>
+
+</p>
+
+<div class="ticket">
+
+<div class="ticket-header">
+SURAT TILANG PELANGGARAN HUBUNGAN
+</div>
+
+<div class="ticket-row">
+
+<span class="ticket-number">
+01.
+</span>
+
+<span>
+Terdakwa terbukti telah membuat
+pacarnya kesel.
+</span>
+
+</div>
+
+<div class="ticket-row">
+
+<span class="ticket-number">
+02.
+</span>
+
+<span>
+Terdakwa menyebabkan korban
+overthinking.
+</span>
+
+</div>
+
+<div class="ticket-row">
+
+<span class="ticket-number">
+03.
+</span>
+
+<span>
+Terdakwa masih berani santai
+setelah melakukan kesalahan.
+</span>
+
+</div>
+
+<div class="ticket-row">
+
+<span class="ticket-number">
+04.
+</span>
+
+<span>
+Terdakwa sekarang sedang
+minta maaf sambil berharap
+tidak ditinggal.
+</span>
+
+</div>
+
+<div class="fine">
+
+DENDA:
+
+<br>
+
+1x minta maaf
+<br>
+
++ 1x peluk
+<br>
+
++ jangan diulangi lagi 😭
+
+</div>
+
+</div>
+
+<div class="btn-group">
+
+<button
+class="btn primary"
+onclick="nextPage()">
+
+Masuk Ruang Sidang ⚖️
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==================================================
+     PAGE 4
+================================================== -->
+
+<section class="page" id="page4">
+
+<div class="container">
+
+<div class="card">
+
+<div class="heart">
+🫂
+</div>
+
+<span class="badge">
+KEPUTUSAN TERAKHIR
+</span>
+
+<h1 class="title">
+Aku Beneran Minta Maaf 🥺
+</h1>
+
+<div
+class="final-box"
+style="text-align:left;">
+
+<p>
+sayanggg, jangan ngambek lama lama yaa. udah 4 hari kamu giniin aku, aku minta maaf soal sg tadi dan waktu itu, aku ngerti kalo kamu ngga nyaman lihat aku repost foto sama cewe lain, tapi aku mau kamu tau kalo itu bener bener cuma temen dan ngga ada hubungan apa apa antara aku sama dia
+</p>
+
+<br>
+
+<p>
+aku ngga pernah bermaksud bikin kamu cemburu atau kepikiran, perasaan kamu tetep penting buat aku, dan aku ngga mau hal kecil kaya gini bikin kita jadi jauh. next time aku bakal lebih memperhatikan hal hal yang mungkin bikin kamu ngga nyaman.
+</p>
+
+<br>
+
+<p>
+please don't be mad at me for too long, pretty. aku lebih suka kalo kita ngobrol baik baik daripada harus saling diem. maafin aku yaa, i love you and you're still my favorite person 🤍
+</p>
+
+</div>
+
+<h2 class="question">
+Kamu maafin aku nggak? 🥺
+</h2>
+
+<p class="small">
+
+Pilih dengan jujur...
+
+tapi jangan tega ya 😭
+
+</p>
+
+<div class="btn-group">
+
+<button
+class="btn primary"
+onclick="forgive()">
+
+Iya, aku maafin 🥺
+
+</button>
+
+<button
+class="btn danger"
+id="noBtn"
+onclick="runAway()">
+
+Belum 😐
+
+</button>
+
+</div>
+
+<p
+id="noText"
+class="small"
+style="margin-top:18px;">
+
+Tombol "belum" masih tersedia...
+untuk sementara. 👀
+
+</p>
+
+<div
+class="meter"
+style="margin-top:25px;">
+
+<div
+class="fill"
+id="fill">
+</div>
+
+</div>
+
+<div
+class="percent"
+id="percent">
+
+0%
+
+</div>
+
+<div class="btn-group">
+
+<button
+class="btn secondary"
+onclick="showPopup()">
+
+🫂 Peluk Sekarang
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==================================================
+     POPUP
+================================================== -->
+
+<div
+class="popup"
+id="popup">
+
+<div class="popup-box">
+
+<div class="popup-emoji">
+🫂💙
+</div>
+
+<div class="popup-title">
+PELUkan BERHASIL DIKIRIM!
+</div>
+
+<div class="popup-text">
+
+Pelukan virtual telah dikirim
+dengan tingkat kehangatan:
+
+<br><br>
+
+<b
+style="font-size:1.3rem;color:#3475a0;">
+
+1000000%
+
+</b>
+
+<br><br>
+
+Sekarang udah nggak boleh
+marah lagi ya. 😭
+
+<br><br>
+
+Aku sayang kamu. 💙
+
+</div>
+
+<div class="btn-group">
+
+<button
+class="btn primary"
+onclick="closePopup()">
+
+Baiklah 😭
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* ==================================================
+   MUSIC SYSTEM
+================================================== */
+
+const bgMusic =
+    document.getElementById("bgMusic");
+
+const musicBtn =
+    document.getElementById("musicBtn");
+
+let musicStarted = false;
+
+/*
+   Browser HP biasanya memblokir
+   autoplay bersuara.
+
+   Karena itu musik akan:
+   1. mencoba autoplay sendiri
+   2. otomatis mulai ketika user
+      menekan tombol pertama
+*/
+
+window.addEventListener("load", () => {
+
+    bgMusic.volume = 0.45;
+
+    const playPromise =
+        bgMusic.play();
+
+    if(playPromise !== undefined){
+
+        playPromise
+        .then(() => {
+
+            musicStarted = true;
+
+            musicBtn.innerText = "🔊";
+
+            musicBtn.classList.add("playing");
+
+        })
+        .catch(() => {
+
+            musicStarted = false;
+
+            musicBtn.innerText = "🔇";
+
+        });
+
+    }
+
+});
+
+function startMusic(){
+
+    if(bgMusic.paused){
+
+        bgMusic.volume = 0.45;
+
+        bgMusic.play()
+        .then(() => {
+
+            musicStarted = true;
+
+            musicBtn.innerText = "🔊";
+
+            musicBtn.classList.add("playing");
+
+        })
+        .catch(() => {
+
+            console.log("Musik belum bisa diputar.");
+
+        });
+
+    }
+
+}
+
+function toggleMusic(){
+
+    if(bgMusic.paused){
+
+        startMusic();
+
+    }else{
+
+        bgMusic.pause();
+
+        musicBtn.innerText = "🔇";
+
+        musicBtn.classList.remove("playing");
+
+    }
+
+}
+
+/* ==================================================
+   PAGE SYSTEM
+================================================== */
+
+let currentPage = 1;
+
+const totalPages = 4;
+
+function nextPage(){
+
+    startMusic();
+
+    if(currentPage >= totalPages){
+        return;
+    }
+
+    document
+    .getElementById("page" + currentPage)
+    .classList.remove("active");
+
+    currentPage++;
+
+    document
+    .getElementById("page" + currentPage)
+    .classList.add("active");
+
+}
+
+/* ==================================================
+   BUTTON "BELUM"
+================================================== */
+
+let noCount = 0;
+
+function runAway(){
+
+    startMusic();
+
+    const btn =
+        document.getElementById("noBtn");
+
+    const text =
+        document.getElementById("noText");
+
+    noCount++;
+
+    const messages = [
+
+        "Yakin belum? 🥺",
+
+        "Tombolnya mulai takut nih 😭",
+
+        "Jangan ditekan terus dong 😭",
+
+        "Aku udah minta maaf loh 🥺",
+
+        "Tolong kasih kesempatan 😭",
+
+        "Aku janji nggak ngulangin lagi 💙",
+
+        "Kok masih belum sih 😭",
+
+        "Oke aku nangis beneran nih 🥲"
+
+    ];
+
+    text.innerText =
+        messages[
+            Math.min(
+                noCount - 1,
+                messages.length - 1
+            )
+        ];
+
+    const x =
+        (Math.random() * 220) - 110;
+
+    const y =
+        (Math.random() * 100) - 50;
+
+    btn.style.transform =
+        `translate(${x}px,${y}px)`;
+
+    if(noCount >= 5){
+
+        btn.innerText =
+            "Yaudah deh 😭";
+
+    }
+
+}
+
+/* ==================================================
+   FORGIVE
+================================================== */
+
+function forgive(){
+
+    startMusic();
+
+    startMeter();
+
+    createConfetti();
+
+}
+
+/* ==================================================
+   HEART METER
+================================================== */
+
+function startMeter(){
+
+    let value = 0;
+
+    const fill =
+        document.getElementById("fill");
+
+    const percent =
+        document.getElementById("percent");
+
+    const interval =
+        setInterval(() => {
+
+            value += 2;
+
+            fill.style.width =
+                value + "%";
+
+            percent.innerText =
+                value + "%";
+
+            if(value >= 100){
+
+                clearInterval(interval);
+
+                percent.innerText =
+                    "100% — AMAN 💙";
+
+            }
+
+        },30);
+
+}
+
+/* ==================================================
+   CONFETTI
+================================================== */
+
+function createConfetti(){
+
+    const items = [
+
+        "💙",
+        "✨",
+        "🎉",
+        "🤍",
+        "🥺",
+        "🫂"
+
+    ];
+
+    for(let i = 0; i < 25; i++){
+
+        const item =
+            document.createElement("div");
+
+        item.className =
+            "bg-heart";
+
+        item.innerText =
+            items[
+                Math.floor(
+                    Math.random() *
+                    items.length
+                )
+            ];
+
+        item.style.left =
+            Math.random() * 100 + "vw";
+
+        item.style.animationDuration =
+            (3 + Math.random() * 4) + "s";
+
+        item.style.fontSize =
+            (15 + Math.random() * 20) + "px";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => {
+
+            item.remove();
+
+        },7000);
+
+    }
+
+}
+
+/* ==================================================
+   POPUP
+================================================== */
+
+function showPopup(){
+
+    startMusic();
+
+    document
+    .getElementById("popup")
+    .classList.add("show");
+
+    createConfetti();
+
+}
+
+function closePopup(){
+
+    document
+    .getElementById("popup")
+    .classList.remove("show");
+
+}
+
+/* ==================================================
+   RANDOM FLOATING HEARTS
+================================================== */
+
+setInterval(() => {
+
+    if(Math.random() > .45){
+
+        const item =
+            document.createElement("div");
+
+        item.className =
+            "bg-heart";
+
+        item.innerText =
+            Math.random() > .5
+            ? "💙"
+            : "✨";
+
+        item.style.left =
+            Math.random() * 100 + "vw";
+
+        item.style.animationDuration =
+            (5 + Math.random() * 3) + "s";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => {
+
+            item.remove();
+
+        },8000);
+
+    }
+
+},3000);
+
+/* ==================================================
+   START MUSIC WHEN USER INTERACTS
+================================================== */
+
+document.addEventListener(
+    "click",
+    () => {
+
+        if(bgMusic.paused){
+
+            bgMusic.play()
+            .then(() => {
+
+                musicStarted = true;
+
+                musicBtn.innerText = "🔊";
+
+                musicBtn.classList.add("playing");
+
+            })
+            .catch(() => {});
+
+        }
+
+    },
+    {once:false}
+);
+
+</script>
+
+</body>
+</html>
